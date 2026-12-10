@@ -74,11 +74,11 @@
       font-weight:850;
     }
 
-    main{padding:34px 0 58px}
+    main{padding:30px 0 48px}
 
     .hero-copy{
       text-align:center;
-      margin-bottom:24px;
+      margin-bottom:18px;
     }
 
     .eyebrow{
@@ -403,8 +403,7 @@
       <div class="eyebrow">Instant Printable Gift</div>
       <h1>Personalize it. Pay. Print it.</h1>
       <p class="lead">
-        Create a personalized Scripture song gift in just a few steps.
-        After secure checkout with Square, your finished gift card will be ready instantly to print, save as a PDF, or share.
+        Create a personalized Scripture song gift card in just a few steps. After your purchase, your finished gift card will be ready instantly to print, save as a PDF, or share.
       </p>
     </section>
 
@@ -416,17 +415,17 @@
       <div class="benefits" aria-label="Gift delivery options">
         <div class="benefit">
           <div class="icon">🖨️</div>
-          <div><strong>Print it</strong><span>at home</span></div>
+          <div><strong>Print</strong></div>
         </div>
 
         <div class="benefit">
           <div class="icon">📄</div>
-          <div><strong>Save it</strong><span>as a PDF</span></div>
+          <div><strong>Save PDF</strong></div>
         </div>
 
         <div class="benefit">
           <div class="icon">↗</div>
-          <div><strong>Share it</strong><span>with a private link</span></div>
+          <div><strong>Share</strong></div>
         </div>
       </div>
     </section>
@@ -437,24 +436,24 @@
           <h2>Printable Gift Card</h2>
           <p class="price">2 custom Scripture songs • $10.99</p>
         </div>
-        <span class="instant">Ready instantly</span>
+        
       </div>
 
       <form id="gift-form">
         <div class="two">
           <div class="field">
-            <label for="recipient">Who is it for?</label>
+            <label for="recipient">To</label>
             <input id="recipient" name="recipient_name" maxlength="100" autocomplete="off" placeholder="Recipient's name" required>
           </div>
 
           <div class="field">
-            <label for="sender">Who is it from?</label>
+            <label for="sender">From</label>
             <input id="sender" name="sender_name" maxlength="100" autocomplete="name" placeholder="Your name" required>
           </div>
         </div>
 
         <div class="section-title">Choose a message</div>
-        <div class="message-sub">Pick one and use it as-is...or edit it below.</div>
+        <div class="message-sub">Choose one or write your own.</div>
 
         <div class="presets">
           <button class="preset selected" type="button" data-message="We know how much you love your Bible. Try Psalm 23 in 1950s Rock & Roll.">
@@ -484,20 +483,16 @@
         </div>
 
         <div class="field">
-          <label for="message">Personal message <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
+          <label for="message">Message <span style="font-weight:500;color:var(--muted)">(optional)</span></label>
           <textarea id="message" name="personal_message" maxlength="500">We know how much you love your Bible. Try Psalm 23 in 1950s Rock & Roll.</textarea>
           <div class="count"><span id="count">72</span>/500</div>
         </div>
 
         <button class="buy" id="buy-btn" type="submit">Buy Printable Gift • $10.99</button>
-        <p class="secure">🔒 Secure checkout powered by Square.</p>
+        <p class="secure">Secure checkout with Square.</p>
         <div class="error" id="error"></div>
       </form>
 
-      <div class="footnote">
-        <strong>No app or account required.</strong>
-        After payment, the finished personalized card opens automatically with its real gift code.
-      </div>
     </section>
   </div>
 </main>
