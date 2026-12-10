@@ -1792,11 +1792,55 @@
       outline-offset: 3px;
     }
 
+
+    /* V2.1: three simple gift choices */
+    .delivery-products {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    a.printable-product,
+    a.digital-product {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    a.printable-product:focus-visible,
+    a.digital-product:focus-visible {
+      outline: 3px solid rgba(198,124,0,.35);
+      outline-offset: 3px;
+    }
+
+    .printable-product {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198,124,0,.08), 0 12px 28px rgba(8,45,91,.08);
+    }
+
+    .printable-product .delivery-cta {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .printable-product:hover .delivery-cta {
+      background: #a96800;
+    }
+
+    @media (max-width: 980px) {
+      .delivery-products {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .delivery-products {
+        grid-template-columns: 1fr;
+      }
+    }
+
   </style>
 </head>
 
 <body>
-  <!-- 844.THY.SONG Gift Page V2.0 TEMP - Physical Coming Soon / Digital One-Click to Square -->
+  <!-- 844.THY.SONG Gift Page V2.1 - Printable + Digital Live / Physical Coming Soon -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="844 THY SONG home">
@@ -1823,29 +1867,30 @@
           </div>
 
           <div class="delivery-options delivery-products">
-            <label class="delivery-card delivery-product physical-product physical-coming-soon" id="physical-card" aria-disabled="true">
-              <input type="radio" name="delivery" value="physical" disabled>
-              <span class="physical-coming-soon-badge">Coming Soon</span>
 
+            <a
+              class="delivery-card delivery-product printable-product"
+              id="printable-card"
+              href="/gift/printable/"
+              onclick="if(window.gtag){gtag('event','gift_printable_click',{gift_type:'printable',entry_point:'gift_page'});}"
+            >
               <div class="delivery-visual product-photo-wrap">
-                <img class="gift-product-photo" src="assets/physical-gift.png" alt="Example of the mailed 844.THY.SONG physical gift package with a coaster and gift code card">
+                <img class="gift-product-photo" src="assets/printable-gift-hero.png" alt="Printable 844.THY.SONG gift card ready to print or save as a PDF">
               </div>
 
-              <span class="delivery-title product-title"><span class="delivery-icon">🎁</span> Mail a Physical Gift</span>
-              <p class="delivery-lead">We mail the physical gift directly to them.</p>
+              <span class="delivery-title product-title"><span class="delivery-icon">🖨️</span> Printable Gift Card</span>
+              <p class="delivery-lead">Personalize it, pay, and print it.</p>
 
-              <div class="included-label">Includes:</div>
               <div class="included-list">
-                <div><span class="included-dot">♫</span> 844.THY.SONG™ coaster</div>
-                <div><span class="included-dot">♡</span> Personal message</div>
-                <div><span class="included-dot">🎁</span> Gift code to create custom songs</div>
+                <div><span class="included-dot">♡</span> Add their name and your message</div>
+                <div><span class="included-dot">♫</span> Includes 2 custom Scripture songs</div>
+                <div><span class="included-dot">✓</span> Print, save as PDF, or share the private link</div>
                 <div><span class="included-dot">📱</span> No app or account required</div>
-                <div class="recipient-instruction"><span class="included-dot">✓</span><span><strong>For the gift recipient:</strong> Text <strong>redeem</strong> to 844.THY.SONG™ (844-849-7664) to begin.</span></div>
               </div>
 
-              <span class="delivery-price">$24.99 • Shipping included</span>
-              <span class="delivery-cta physical-coming-soon-cta">Physical Gift Box • Coming Soon</span>
-            </label>
+              <span class="delivery-price">$10.99 • Ready instantly</span>
+              <span class="delivery-cta">Personalize Gift Card <span aria-hidden="true">›</span></span>
+            </a>
 
             <a
               class="delivery-card delivery-product digital-product"
@@ -1854,24 +1899,45 @@
               rel="noopener"
               onclick="if(window.gtag){gtag('event','gift_digital_checkout_click',{gift_type:'digital',gift_size_selected_at:'square',entry_point:'digital_card'});}"
             >
-
               <div class="delivery-visual product-photo-wrap">
                 <img class="gift-product-photo" src="assets/digital-gift.png" alt="Example of the digital gift code the purchaser receives and shares with the recipient">
               </div>
 
-              <span class="delivery-title product-title"><span class="delivery-icon">📱</span> Send a Digital Gift</span>
-              <p class="delivery-lead">You get the gift code immediately.</p>
+              <span class="delivery-title product-title"><span class="delivery-icon">📱</span> Digital Gift</span>
+              <p class="delivery-lead">Get a gift code immediately.</p>
 
               <div class="included-list">
                 <div><span class="included-dot">✓</span> Share by text, email, or your own card</div>
-                <div><span class="included-dot">📱</span> Works with iPhone, Android, and basic/flip phones</div>
+                <div><span class="included-dot">♫</span> Choose the gift size at checkout</div>
+                <div><span class="included-dot">📱</span> Works with any text-capable phone</div>
                 <div><span class="included-dot">♡</span> No app or account required</div>
-                <div class="recipient-instruction"><span class="included-dot">✓</span><span><strong>For the gift recipient:</strong> Text <strong>redeem</strong> to 844.THY.SONG™ (844-849-7664) to begin.</span></div>
               </div>
 
               <span class="delivery-price">Gift sizes from $5.99</span>
-              <span class="delivery-cta">Continue to Secure Checkout <span aria-hidden="true">›</span></span>
+              <span class="delivery-cta">Buy Digital Gift <span aria-hidden="true">›</span></span>
             </a>
+
+            <div class="delivery-card delivery-product physical-product physical-coming-soon" id="physical-card" aria-disabled="true">
+              <span class="physical-coming-soon-badge">Coming Soon</span>
+
+              <div class="delivery-visual product-photo-wrap">
+                <img class="gift-product-photo" src="assets/physical-gift.png" alt="Example of the mailed 844.THY.SONG physical gift package with a coaster and gift code card">
+              </div>
+
+              <span class="delivery-title product-title"><span class="delivery-icon">🎁</span> Mailed Physical Gift</span>
+              <p class="delivery-lead">A gift package mailed directly to them.</p>
+
+              <div class="included-list">
+                <div><span class="included-dot">♫</span> 844.THY.SONG™ coaster</div>
+                <div><span class="included-dot">♡</span> Personal message</div>
+                <div><span class="included-dot">🎁</span> Gift code to create custom songs</div>
+                <div><span class="included-dot">📦</span> Shipping included</div>
+              </div>
+
+              <span class="delivery-price">$24.99 • Shipping included</span>
+              <span class="delivery-cta physical-coming-soon-cta">Coming Soon</span>
+            </div>
+
           </div>
         </section>
 
@@ -2017,7 +2083,7 @@
               <span class="step-num">1</span>
             </div>
             <h3>Choose Your Gift</h3>
-            <p>Digital gifts are available now. The mailed Physical Gift Box is coming soon.</p>
+            <p>Choose a Printable Gift Card or an instant digital gift. The mailed Physical Gift Box is coming soon.</p>
           </article>
 
           <article class="step">
@@ -2026,7 +2092,7 @@
               <span class="step-num">2</span>
             </div>
             <h3>Choose the Gift Size at Checkout</h3>
-            <p>For a digital gift, choose the number of songs during secure Square checkout.</p>
+            <p>Printable gift cards include 2 songs. Digital gifts let you choose the gift size at Square checkout.</p>
           </article>
 
           <article class="step">
@@ -2035,7 +2101,7 @@
               <span class="step-num">3</span>
             </div>
             <h3>They Redeem It</h3>
-            <p>They text <strong>REDEEM</strong> to 844.THY.SONG and enter the gift code when prompted. Physical gifts include the code inside.</p>
+            <p>They text <strong>REDEEM</strong> to 844.THY.SONG and enter the gift code when prompted.</p>
           </article>
 
           <article class="step">
@@ -2114,7 +2180,7 @@
           <details>
             <summary>How do I give them the code?</summary>
             <p>
-              With a digital gift, you receive the code immediately and can share it however you choose. When physical gift ordering opens, we will include the code in the package mailed directly to the recipient.
+              With a printable gift card, the finished personalized card includes the code and can be printed, saved as a PDF, or shared by private link. With a digital gift, you receive the code immediately and can share it however you choose. When physical gift ordering opens, the code will be included in the mailed package.
             </p>
           </details>
 
@@ -2128,7 +2194,7 @@
           <details>
             <summary>Do I get the gift code too?</summary>
             <p>
-              Yes. Digital gift buyers receive the code after purchase. When physical gift ordering opens, the buyer will also receive the code as a backup while we mail the gift directly to the recipient.
+              Yes. Printable gift card and digital gift buyers receive access to the gift code after purchase. When physical gift ordering opens, the buyer will also receive the code as a backup while we mail the gift directly to the recipient.
             </p>
           </details>
 
@@ -2220,7 +2286,7 @@
         });
       });
 
-      changeDelivery.addEventListener('click', () => {
+      if (changeDelivery) changeDelivery.addEventListener('click', () => {
         document.querySelectorAll('input[name="delivery"]').forEach(r => r.checked = false);
         selectedDelivery = null;
         selectedGift = null;
@@ -2260,7 +2326,7 @@
 
       // V1.9: live Square digital gift checkout.
       // Gift size is selected at Square, not on this page.
-      digitalCheckout.addEventListener('click', () => {
+      if (digitalCheckout) digitalCheckout.addEventListener('click', () => {
         if (window.gtag) {
           gtag('event', 'gift_digital_checkout_click', {
             gift_type: 'digital',
@@ -2269,7 +2335,7 @@
         }
       });
 
-      physicalForm.addEventListener('submit', (e) => {
+      if (physicalForm) physicalForm.addEventListener('submit', (e) => {
         e.preventDefault();
         if (!selectedGift || selectedDelivery !== 'physical') return;
         if (!physicalForm.reportValidity()) return;
