@@ -9,71 +9,365 @@
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7JTE3D7W7"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-P7JTE3D7W7');</script>
   <style>
-    :root{--navy:#082d5b;--gold:#c67c00;--gold2:#e5a22b;--cream:#fffaf2;--muted:#526479;--line:#ecd5b5;--serif:Georgia,"Times New Roman",serif;--sans:ui-rounded,"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif}*{box-sizing:border-box}
-    body{margin:0;background:#f7f2e9;color:var(--navy);font-family:var(--sans)}.shell{width:min(960px,calc(100% - 28px));margin:0 auto;padding:28px 0 55px}.top{text-align:center;margin-bottom:18px}.top h1{font-family:var(--serif);font-size:36px;margin:0 0 7px}.top p{margin:0;color:var(--muted)}
-    .loading,.problem{max-width:650px;margin:70px auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:28px;text-align:center;box-shadow:0 10px 28px rgba(8,45,91,.08)}.spinner{width:42px;height:42px;border:4px solid #eee0ca;border-top-color:var(--navy);border-radius:50%;margin:0 auto 15px;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-    .ready{display:none}.card-wrap{display:flex;justify-content:center}.gift-card{width:min(100%,500px);aspect-ratio:5/7;min-height:700px;border-radius:22px;background:radial-gradient(circle at 85% 8%,rgba(255,255,255,.12),transparent 14rem),linear-gradient(145deg,#0a3769,#061f40 72%);color:#fff;border:3px solid #d49a34;padding:42px 38px 34px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:0 20px 44px rgba(8,45,91,.22);position:relative;overflow:hidden}.gift-card:after{content:"♪  ♫  ♪";position:absolute;right:-12px;top:22px;color:rgba(229,162,43,.16);font-size:64px;transform:rotate(12deg);letter-spacing:8px}.brand{font-family:var(--serif);font-size:30px;letter-spacing:.02em}.gold{color:var(--gold2)}.for{font-size:16px;color:#f5deb2;margin-bottom:13px}.name{font-family:var(--serif);font-size:36px;line-height:1.05}.title{font-family:var(--serif);font-size:37px;line-height:1.08;margin:16px 0}.message{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;max-height:120px;overflow:hidden;color:#fff8eb}.code-label{color:#f4d899;font-size:12px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.code{margin:9px auto 10px;border:2px solid var(--gold2);border-radius:12px;padding:12px 12px;font-size:30px;font-weight:900;letter-spacing:.1em;background:rgba(255,255,255,.06)}.includes{font-size:16px;font-weight:800}.redeem{margin-top:9px;font-size:15px;color:#f5deb2}.from{font-family:var(--serif);font-size:18px;margin-top:10px}.tag{font-size:12px;color:#f4d899;margin-top:8px}
-    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 0}.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:12px 17px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}.btn.secondary{background:#fff;color:var(--navy)}.hint{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}.copy-status{text-align:center;color:var(--gold);font-weight:800;font-size:12px;min-height:18px;margin-top:5px}
-    @media(max-width:580px){.gift-card{min-height:0;padding:30px 24px}.brand{font-size:25px}.name{font-size:31px}.title{font-size:31px}.code{font-size:25px}.actions .btn{flex:1 1 100%;text-align:center}}
+    :root{
+      --navy:#082d5b;
+      --navy-deep:#061f40;
+      --navy-mid:#123c6c;
+      --gold:#c67c00;
+      --gold2:#e5a22b;
+      --cream:#fffaf2;
+      --cream2:#fff4df;
+      --muted:#526479;
+      --line:#ecd5b5;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7f2e9;color:var(--navy);font-family:var(--sans)}
+    .shell{width:min(1100px,calc(100% - 28px));margin:0 auto;padding:30px 0 55px}
+    .top{text-align:center;margin-bottom:20px}
+    .top h1{font-family:var(--serif);font-size:clamp(34px,5vw,48px);margin:0 0 6px}
+    .top p{margin:0;color:var(--muted);font-size:17px}
+    .loading,.problem{max-width:700px;margin:70px auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:28px;text-align:center;box-shadow:0 10px 28px rgba(8,45,91,.08)}
+    .spinner{width:42px;height:42px;border:4px solid #eee0ca;border-top-color:var(--navy);border-radius:50%;margin:0 auto 15px;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .ready{display:none}
+    .card-wrap{display:flex;justify-content:center}
+    .gift-card{
+      width:min(100%,920px);
+      aspect-ratio:1.59/1;
+      border-radius:24px;
+      overflow:hidden;
+      border:2px solid #d7a23c;
+      background:var(--cream);
+      box-shadow:0 22px 48px rgba(8,45,91,.2);
+      position:relative;
+      display:grid;
+      grid-template-rows:auto 1fr auto;
+    }
+    .gift-card:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:
+        radial-gradient(circle at 50% 42%,rgba(255,223,137,.22),transparent 20%),
+        linear-gradient(115deg,transparent 0 48%,rgba(255,255,255,.06) 49%,transparent 50% 100%);
+    }
+    .card-head{
+      position:relative;
+      z-index:1;
+      min-height:118px;
+      padding:20px 32px 18px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      align-items:center;
+      gap:20px;
+      background:linear-gradient(180deg,#fffdf8,#fff7e9);
+      border-bottom:1px solid #e7c98f;
+    }
+    .brand{
+      font-family:var(--serif);
+      font-size:clamp(26px,3.4vw,42px);
+      letter-spacing:.015em;
+      line-height:1;
+      color:var(--navy);
+    }
+    .brand .gold{color:var(--gold)}
+    .subbrand{
+      margin-top:7px;
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+      color:var(--navy-mid);
+    }
+    .phone{
+      text-align:right;
+      font-weight:900;
+      font-size:19px;
+      letter-spacing:.06em;
+      color:var(--gold);
+    }
+    .phone small{
+      display:block;
+      margin-top:5px;
+      font-size:10px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color:var(--navy);
+    }
+    .card-body{
+      position:relative;
+      z-index:1;
+      background:
+        radial-gradient(circle at 72% 0%,rgba(229,162,43,.24),transparent 28%),
+        linear-gradient(145deg,#123c6c 0%,#082d5b 48%,#061f40 100%);
+      color:#fff;
+      padding:26px 34px 24px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:30px;
+      align-items:center;
+    }
+    .recipient-kicker{
+      color:#f8d994;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-bottom:7px;
+    }
+    .name{
+      font-family:var(--serif);
+      font-size:clamp(30px,4.5vw,50px);
+      line-height:1.03;
+      margin-bottom:12px;
+    }
+    .message{
+      font-family:var(--sans);
+      font-style:normal;
+      color:#fff9ec;
+      font-size:clamp(16px,2vw,22px);
+      line-height:1.35;
+      max-height:96px;
+      overflow:hidden;
+      margin-bottom:14px;
+    }
+    .recipient-redeem{
+      margin:14px 0 12px;
+      font-size:19px;
+      line-height:1.35;
+      font-weight:800;
+      color:#fff;
+    }
+    .recipient-redeem strong{
+      color:#f8d994;
+      font-size:1.04em;
+    }
+    .from{
+      font-family:var(--serif);
+      font-size:18px;
+      color:#f6dfaa;
+    }
+    .value-panel{
+      background:rgba(255,250,242,.98);
+      color:var(--navy);
+      border:1px solid rgba(229,162,43,.8);
+      border-radius:18px;
+      padding:18px 20px 20px;
+      box-shadow:0 12px 28px rgba(2,17,35,.18);
+      text-align:center;
+    }
+    .gift-title{
+      font-family:var(--serif);
+      font-size:27px;
+      line-height:1.08;
+      margin-bottom:10px;
+    }
+    .value-band{
+      background:linear-gradient(90deg,#efd08f,#f7dfaa,#efd08f);
+      border-radius:999px;
+      padding:7px 14px;
+      font-size:13px;
+      font-weight:900;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      margin:0 auto 12px;
+      width:max-content;
+      max-width:100%;
+    }
+    .code-label{
+      color:var(--gold);
+      font-size:11px;
+      font-weight:900;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:5px;
+    }
+    .code{
+      border:2px solid var(--gold2);
+      border-radius:12px;
+      padding:11px 10px;
+      font-size:clamp(25px,3.6vw,38px);
+      font-weight:900;
+      letter-spacing:.1em;
+      background:#fff;
+      color:var(--navy);
+      white-space:nowrap;
+    }
+    .redeem{
+      margin-top:10px;
+      font-size:15px;
+      line-height:1.35;
+      color:var(--navy);
+    }
+    .redeem strong{color:var(--gold)}
+    .card-foot{
+      position:relative;
+      z-index:1;
+      min-height:52px;
+      padding:13px 28px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      background:#fffaf2;
+      border-top:1px solid #e7c98f;
+      font-size:12px;
+      color:var(--navy);
+    }
+    .tagline{font-family:var(--serif);font-style:italic;font-weight:700}
+    .promise{font-weight:800;color:var(--gold)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px auto 0}
+    .btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:12px 17px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+    .btn.secondary{background:#fff;color:var(--navy)}
+    .hint{text-align:center;color:var(--muted);font-size:12px;margin-top:12px}
+    .copy-status{text-align:center;color:var(--gold);font-weight:800;font-size:12px;min-height:18px;margin-top:5px}
+
+    @media(max-width:760px){
+      .gift-card{aspect-ratio:auto}
+      .card-head{grid-template-columns:1fr;padding:18px 22px;gap:8px}
+      .phone{text-align:left}
+      .card-body{grid-template-columns:1fr;padding:24px 22px;gap:20px}
+      .card-foot{align-items:flex-start;flex-direction:column;gap:4px;padding:12px 22px}
+      .actions .btn{flex:1 1 100%;text-align:center}
+    }
+
     @media print{
-      @page{size:5in 7in;margin:0}
-      body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{width:5in;padding:0;margin:0}.top,.actions,.hint,.copy-status{display:none!important}.card-wrap{display:block}.gift-card{width:5in;height:7in;min-height:7in;border-radius:0;box-shadow:none;border:0;padding:.42in .38in .32in;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ready{display:block!important}
+      @page{size:7in 4.4in;margin:0}
+      body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .shell{width:7in;padding:0;margin:0}
+      .top,.actions,.hint,.copy-status{display:none!important}
+      .card-wrap{display:block}
+      .gift-card{
+        width:7in;
+        height:4.4in;
+        aspect-ratio:auto;
+        border-radius:0;
+        box-shadow:none;
+        border:0;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+      }
+      .card-head{min-height:.9in;padding:.16in .28in .12in}
+      .card-body{padding:.18in .28in}
+      .card-foot{min-height:.42in;padding:.09in .24in}
+      .brand{font-size:28px}
+      .phone{font-size:14px}
+      .name{font-size:32px}
+      .gift-title{font-size:21px}
+      .code{font-size:27px}
+      .ready{display:block!important}
     }
   </style>
 </head>
 <body>
 <div class="shell">
-  <section class="loading" id="loading"><div class="spinner"></div><strong>Preparing your gift card...</strong><p style="color:var(--muted)">Payment may take a few seconds to finish processing.</p></section>
-  <section class="problem" id="problem" hidden><h2>We couldn't load the gift yet.</h2><p id="problem-text" style="color:var(--muted)">Please refresh this page in a moment.</p></section>
+  <section class="loading" id="loading">
+    <div class="spinner"></div>
+    <strong>Preparing your gift card...</strong>
+    <p style="color:var(--muted)">Payment may take a few seconds to finish processing.</p>
+  </section>
+
+  <section class="problem" id="problem" hidden>
+    <h2>We couldn't load the gift yet.</h2>
+    <p id="problem-text" style="color:var(--muted)">Please refresh this page in a moment.</p>
+  </section>
 
   <main class="ready" id="ready">
-    <div class="top"><h1>Your gift is ready.</h1><p>Print it, save it as a PDF, or send this private gift link.</p></div>
+    <div class="top">
+      <h1>Your gift is ready.</h1>
+      <p>Print it, save it as a PDF, or send this private gift link.</p>
+    </div>
+
     <div class="card-wrap">
       <article class="gift-card" id="gift-card">
-        <div class="brand">844.<span class="gold">THY</span>.SONG™</div>
-        <div>
-          <div class="for">A gift especially for</div>
-          <div class="name" id="recipient-name"></div>
-          <div class="title">The Gift of<br>Scripture in Song</div>
-          <div class="message" id="personal-message" hidden></div>
-        </div>
-        <div>
-          <div class="code-label">Gift Code</div>
-          <div class="code" id="gift-code"></div>
-          <div class="includes" id="includes">Includes 2 custom Scripture songs</div>
-          <div class="redeem">Text <strong>redeem</strong> to <strong>844-849-7664</strong> to begin.</div>
-          <div class="from">With love from <span id="sender-name"></span></div>
-          <div class="tag">No app. No account. Music from His Word.</div>
-        </div>
+        <header class="card-head">
+          <div>
+            <div class="brand">844.<span class="gold">THY</span>.SONG™</div>
+            <div class="subbrand">Turn Scripture Into Song</div>
+          </div>
+          <div class="phone">
+            844-849-7664
+            <small>Music from His Word</small>
+          </div>
+        </header>
+
+        <section class="card-body">
+          <div class="recipient">
+            <div class="recipient-kicker">A gift for</div>
+            <div class="name" id="recipient-name"></div>
+            <div class="message" id="personal-message" hidden></div>
+            <div class="recipient-redeem">Text <strong>REDEEM</strong> to <strong>844-849-7664</strong> to start.</div>
+            <div class="from">From <span id="sender-name"></span></div>
+          </div>
+
+          <div class="value-panel">
+            <div class="gift-title">The Gift of Scripture in Song</div>
+            <div class="value-band" id="includes">2 Custom Scripture Songs</div>
+            <div class="code-label">Gift Code</div>
+            <div class="code" id="gift-code"></div>
+            
+          </div>
+        </section>
+
+        <footer class="card-foot">
+          <div class="tagline">A brighter day through His Word.</div>
+          <div class="promise">No app. No account. Just Scripture in song.</div>
+        </footer>
       </article>
     </div>
+
     <div class="actions">
       <button class="btn" id="print-btn" type="button">Print / Save PDF</button>
       <button class="btn secondary" id="copy-btn" type="button">Copy Gift Link</button>
       <a class="btn secondary" href="/">Return Home</a>
     </div>
-    <div class="hint">On most phones and computers, choose <strong>Save as PDF</strong> in the print window to create a PDF you can forward.</div>
+    <div class="hint">Choose <strong>Save as PDF</strong> in the print window to create a file you can email or text.</div>
     <div class="copy-status" id="copy-status"></div>
   </main>
 </div>
+
 <script>
 (() => {
   const ENDPOINT='https://frkkfdshtqxbkzyrhdcr.supabase.co/functions/v1/get_thysong_printable_gift';
   const token=new URLSearchParams(location.search).get('token')||'';
-  const loading=document.getElementById('loading'),problem=document.getElementById('problem'),ready=document.getElementById('ready');
+  const loading=document.getElementById('loading');
+  const problem=document.getElementById('problem');
+  const ready=document.getElementById('ready');
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  const setProblem=(msg)=>{loading.hidden=true;problem.hidden=false;document.getElementById('problem-text').textContent=msg};
+  const setProblem=(msg)=>{
+    loading.hidden=true;
+    problem.hidden=false;
+    document.getElementById('problem-text').textContent=msg;
+  };
   const esc=s=>String(s??'');
 
   async function fetchGift(){
-    if(!token){setProblem('This gift link is incomplete.');return}
+    if(!token){
+      setProblem('This gift link is incomplete.');
+      return;
+    }
     for(let i=0;i<15;i++){
       try{
-        const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});
+        const res=await fetch(ENDPOINT,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({token})
+        });
         const data=await res.json();
         if(!res.ok) throw new Error(data?.error||'Unable to load gift.');
-        if(data?.ready && data?.gift){render(data.gift);return}
-      }catch(err){if(i===14){setProblem(err?.message||'Unable to load this gift.');return}}
+        if(data?.ready && data?.gift){
+          render(data.gift);
+          return;
+        }
+      }catch(err){
+        if(i===14){
+          setProblem(err?.message||'Unable to load this gift.');
+          return;
+        }
+      }
       await sleep(2000);
     }
     setProblem('Your payment is complete, but the gift card is taking longer than expected. Refresh this page in a moment.');
@@ -83,14 +377,34 @@
     document.getElementById('recipient-name').textContent=esc(g.recipient_name);
     document.getElementById('sender-name').textContent=esc(g.sender_name);
     document.getElementById('gift-code').textContent=esc(g.gift_code);
-    const songs=Number(g.songs||2);document.getElementById('includes').textContent=`Includes ${songs} custom Scripture ${songs===1?'song':'songs'}`;
-    const msg=esc(g.personal_message).trim();if(msg){const el=document.getElementById('personal-message');el.textContent=`“${msg}”`;el.hidden=false}
-    loading.hidden=true;problem.hidden=true;ready.style.display='block';
+    const songs=Number(g.songs||2);
+    document.getElementById('includes').textContent=`${songs} Custom Scripture ${songs===1?'Song':'Songs'}`;
+    const msg=esc(g.personal_message).trim();
+    if(msg){
+      const el=document.getElementById('personal-message');
+      el.textContent=msg;
+      el.hidden=false;
+    }
+    loading.hidden=true;
+    problem.hidden=true;
+    ready.style.display='block';
     if(window.gtag)gtag('event','printable_gift_ready_view',{gift_type:'printable',songs});
   }
 
-  document.getElementById('print-btn').addEventListener('click',()=>{if(window.gtag)gtag('event','printable_gift_print_click');window.print()});
-  document.getElementById('copy-btn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);document.getElementById('copy-status').textContent='Gift link copied.'}catch{document.getElementById('copy-status').textContent='Copy the address from your browser to share this gift.'}});
+  document.getElementById('print-btn').addEventListener('click',()=>{
+    if(window.gtag)gtag('event','printable_gift_print_click');
+    window.print();
+  });
+
+  document.getElementById('copy-btn').addEventListener('click',async()=>{
+    try{
+      await navigator.clipboard.writeText(location.href);
+      document.getElementById('copy-status').textContent='Gift link copied.';
+    }catch{
+      document.getElementById('copy-status').textContent='Copy the address from your browser to share this gift.';
+    }
+  });
+
   fetchGift();
 })();
 </script>
