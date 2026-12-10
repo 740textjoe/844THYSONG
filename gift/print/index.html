@@ -4,10 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <link rel="icon" href="/favicon.png" type="image/png" />
   <title>Your Printable Gift | 844.THY.SONG™</title>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7JTE3D7W7"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-P7JTE3D7W7');</script>
   <style>
     :root{
       --navy:#082d5b;
@@ -388,11 +387,9 @@
     loading.hidden=true;
     problem.hidden=true;
     ready.style.display='block';
-    if(window.gtag)gtag('event','printable_gift_ready_view',{gift_type:'printable',songs});
   }
 
   document.getElementById('print-btn').addEventListener('click',()=>{
-    if(window.gtag)gtag('event','printable_gift_print_click');
     window.print();
   });
 
