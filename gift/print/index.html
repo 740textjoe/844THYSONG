@@ -235,28 +235,106 @@
 
     @media print{
       @page{size:7in 4.4in;margin:0}
-      body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      .shell{width:7in;padding:0;margin:0}
-      .top,.actions,.hint,.copy-status{display:none!important}
-      .card-wrap{display:block}
-      .gift-card{
+      html,body{
         width:7in;
         height:4.4in;
-        aspect-ratio:auto;
-        border-radius:0;
-        box-shadow:none;
-        border:0;
+        margin:0;
+        padding:0;
+        background:#fff;
         -webkit-print-color-adjust:exact;
         print-color-adjust:exact;
       }
-      .card-head{min-height:.9in;padding:.16in .28in .12in}
-      .card-body{padding:.18in .28in}
-      .card-foot{min-height:.42in;padding:.09in .24in}
+      .shell{
+        width:7in;
+        height:4.4in;
+        padding:0;
+        margin:0;
+      }
+      .top,.actions,.hint,.copy-status{display:none!important}
+      .card-wrap{
+        display:block!important;
+        width:7in;
+        height:4.4in;
+      }
+      .gift-card{
+        width:7in!important;
+        height:4.4in!important;
+        aspect-ratio:auto!important;
+        border-radius:0;
+        box-shadow:none;
+        border:0;
+        overflow:hidden;
+        display:grid!important;
+        grid-template-rows:.9in 1fr .42in!important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+      }
+
+      /* Force desktop card layout while printing, even from a phone. */
+      .card-head{
+        min-height:.9in;
+        height:.9in;
+        padding:.16in .28in .12in;
+        display:grid!important;
+        grid-template-columns:1fr auto!important;
+        align-items:center!important;
+        gap:.18in!important;
+      }
+      .phone{
+        text-align:right!important;
+      }
+      .card-body{
+        min-height:0;
+        padding:.18in .28in;
+        display:grid!important;
+        grid-template-columns:1.05fr .95fr!important;
+        gap:.24in!important;
+        align-items:center!important;
+      }
+      .card-foot{
+        min-height:.42in;
+        height:.42in;
+        padding:.09in .24in;
+        display:flex!important;
+        flex-direction:row!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        gap:.15in!important;
+      }
+
       .brand{font-size:28px}
       .phone{font-size:14px}
       .name{font-size:32px}
+      .message{
+        font-size:15px;
+        line-height:1.25;
+        max-height:.7in;
+        margin-bottom:.08in;
+      }
+      .recipient-redeem{
+        margin:.08in 0 .07in;
+        font-size:14px;
+        line-height:1.25;
+      }
+      .from{font-size:15px}
       .gift-title{font-size:21px}
-      .code{font-size:27px}
+      .value-panel{
+        padding:.13in .16in .15in;
+        border-radius:.12in;
+      }
+      .value-band{
+        padding:.045in .1in;
+        margin-bottom:.08in;
+        font-size:10px;
+      }
+      .code-label{
+        font-size:9px;
+        margin-bottom:.03in;
+      }
+      .code{
+        font-size:24px;
+        padding:.07in .06in;
+      }
       .ready{display:block!important}
     }
   </style>
