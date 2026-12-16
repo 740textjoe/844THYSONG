@@ -165,15 +165,17 @@
       margin-bottom:10px;
     }
     .value-band{
-      background:linear-gradient(90deg,#efd08f,#f7dfaa,#efd08f);
-      border-radius:999px;
-      padding:7px 14px;
-      font-size:13px;
-      font-weight:900;
-      letter-spacing:.07em;
-      text-transform:uppercase;
-      margin:0 auto 12px;
-      width:max-content;
+      background:none;
+      border-radius:0;
+      padding:0;
+      font-family:var(--serif);
+      font-size:29px;
+      line-height:1.08;
+      font-weight:700;
+      letter-spacing:0;
+      text-transform:none;
+      margin:0 auto 16px;
+      width:auto;
       max-width:100%;
     }
     .code-label{
@@ -208,7 +210,7 @@
       min-height:52px;
       padding:13px 28px;
       display:flex;
-      justify-content:space-between;
+      justify-content:center;
       align-items:center;
       gap:20px;
       background:#fffaf2;
@@ -298,7 +300,7 @@
         display:flex!important;
         flex-direction:row!important;
         align-items:center!important;
-        justify-content:space-between!important;
+        justify-content:center!important;
         gap:.15in!important;
       }
 
@@ -323,9 +325,10 @@
         border-radius:.12in;
       }
       .value-band{
-        padding:.045in .1in;
-        margin-bottom:.08in;
-        font-size:10px;
+        padding:0;
+        margin-bottom:.11in;
+        font-size:22px;
+        line-height:1.08;
       }
       .code-label{
         font-size:9px;
@@ -363,7 +366,7 @@
         <header class="card-head">
           <div>
             <div class="brand">844.<span class="gold">THY</span>.SONG™</div>
-            <div class="subbrand">Turn Scripture Into Song</div>
+            
           </div>
           <div class="phone">
             844-849-7664
@@ -376,12 +379,11 @@
             <div class="recipient-kicker">A gift for</div>
             <div class="name" id="recipient-name"></div>
             <div class="message" id="personal-message" hidden></div>
-            <div class="recipient-redeem">Text <strong>REDEEM</strong> to <strong>844-849-7664</strong> to start.</div>
+            <div class="recipient-redeem">Text <strong>Redeem</strong> to <strong>844-849-7664</strong> to start.</div>
             <div class="from">From <span id="sender-name"></span></div>
           </div>
 
           <div class="value-panel">
-            <div class="gift-title">The Gift of Scripture in Song</div>
             <div class="value-band" id="includes">2 Custom Scripture Songs</div>
             <div class="code-label">Gift Code</div>
             <div class="code" id="gift-code"></div>
@@ -391,7 +393,7 @@
 
         <footer class="card-foot">
           <div class="tagline">A brighter day through His Word.</div>
-          <div class="promise">No app. No account. Just Scripture in song.</div>
+          
         </footer>
       </article>
     </div>
